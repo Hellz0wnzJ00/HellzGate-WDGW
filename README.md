@@ -1,31 +1,42 @@
-<h1 align="center">:pager::satellite: Watch Dogs Go Wars Discord Bot Sidekick :satellite::pager:</h1>
+<div align="center">
 
-## Screenshots
-<table> <tr> <td align="center"> <strong>/stats</strong> </td> <td align="center"> <strong>/compare</strong> </td> </tr> <tr> <td align="center"> <img src="https://i.imgur.com/8p7rAVe.png" width="400"> </td> <td align="center"> <img src="https://i.imgur.com/L7JuVuG.png" height="1000" width="400"> </td> </tr> </table>
+# 🔴 HELLZGATE  //  WDGW
 
-## Purpose
-Users can pull their stats or the stats of other users utilizing the `/stats` command.
+**Watch Dogs Go Wars · Discord edition**
 
-Compare the stats of two different users utilizing the `/compare` command.
+[Game](https://wdgwars.pl) · [HellzGate](https://hellzgate.com) · [Original Sidekick](https://github.com/Kavitate/WDGWars-Sidekick)
 
-View the top 25 leaderboards for today, this week, all-time, gangs, and bounty hunters utilizing the `/leaderboards` command.
+</div>
 
-Note that the badges and badge totals exclude the "State" badges to prevent the doxxing of users.
-This is done at the API endpoint, not through the bot so users will have a slightly higher badge total when viewing their profile on wdgwars.pl.
+## Field guide
 
-This bot previously had a `/sync` command that would pull your last WiGLE upload and push it to WDGWars.
-The command has since been removed as it is much easier to upload to both WiGLE and WDGWars utilizing the [Wardrive Go](https://play.google.com/store/apps/details?id=com.rocketgod.wardrive) Android App.
+Run a slash command in the designated stats channel. Successful results are visible to that channel. Errors are private.
 
-## Variables
-Prior to using the bot the following variables must be changed in the `config.json` file:
-- Remove the `XXXX` text in `discord_token` and replace it with your Discord Bot Token.
-  - If you do not know how to create a Discord bot, instructions on how to do so can be found [here](https://discordpy.readthedocs.io/en/stable/discord.html)
-- Remove the `XXXX` text in `wdgwars_api_key` and replace it with your Watch Dogs Go Wars API Key.
-  - Your API key can be found [here](https://wdgwars.pl/profile/), scroll down to "API Keys", and generate a new key with the name "Discord Bot" for example.
+Command | What you get
+---|---
+`/stats` | Player level, rank, progress, captures by type, recent activity and badge count
+`/compare` | Two player cards side by side
+`/leaderboards` | Global top 25 for today, this week, all time, gangs or bounty hunters
+`/hellzgate` | Combined totals for the configured team roster
+`/teamtop` | Up to 25 listed teammates ranked by captures over the last seven days
+`/help` | Quick command reference
 
-## Commands
-Once the above variables have been updated, run the bot using the following commands:
-- `/stats` to pull a user's WDGWars stats.
-- `/compare` to compare WDGWars stats between two users.
-- `/leaderboards` to show the top 25 leaderboards for today, this week, all-time, gangs, and bounty hunters.
-- `/help` to display helpful information for the WDGWars Sidekick.
+**How to read the numbers**  
+The team views use a private list of game handles. Each refresh checks the public team field and skips private or missing profiles. Counts are summed across players and can include overlapping discoveries. A snapshot older than 30 hours is rejected. Game handles do not establish Discord identity.
+
+## Host on IONOS
+
+The [PHP edition](hosting/) receives signed Discord interactions over HTTPS. No running desktop, message content intent or administrator permission is required. Use a separate Discord application for this deployment.
+
+1. Use PHP 8.4 with sodium and cURL. Put only `index.php`, `game.php` and `refresh.php` in a `wdgw` directory directly under the website root.
+2. Create `hg-wdgw-private` one level **above** the website root. Keep this directory out of all served domains and restrict access to the hosting account. Copy [the example](hosting/config.example.php) there as `config.php`. Fill in IDs as strings, the public verification key, a dedicated [game API key](https://wdgwars.pl/profile/) and the private roster. Keep credentials out of Git.
+3. Set the Discord interactions endpoint to the HTTPS URL ending in `/wdgw/index.php`. Install with the `applications.commands` scope. Restrict commands to the stats channel in Discord as well as in the configuration.
+4. Run `python hosting/register.py` locally. It prompts for the dedicated bot token and registers six guild commands. The web host never needs that token.
+5. Run `refresh.php` with the host's PHP CLI daily, including Mondays. Check the [IONOS PHP CLI paths](https://www.ionos.com/help/hosting/using-php-for-web-projects/executing-php-files-via-the-command-line-php-cli/) for your contract. The web endpoint rejects public refresh attempts. Leave the webhook blank to disable announcements. A configured Discord webhook enables Monday summaries and reports the highest new 10,000-capture milestone per player since the previous refresh. The first refresh sets a baseline.
+
+Run `php hosting/test.php` with sodium enabled for offline checks. The game API calls run concurrently with a 1.7 second timeout so slow requests can return a retry message within [Discord's response window](https://docs.discord.com/developers/interactions/receiving-and-responding).
+
+## Credits
+
+Adapted by HellzGate on 2026-12-13 from [Kavitate’s WDGWars Sidekick](https://github.com/Kavitate/WDGWars-Sidekick). The PHP edition adds signed HTTP commands, team summaries and scheduled reporting. The [original setup notes](UPSTREAM.md) cover the separate Python gateway version, which now runs without the message content intent. See [GPL v3](LICENSE).
+

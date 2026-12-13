@@ -25,7 +25,8 @@ WDGWARS_API_STATS_URL = "https://wdgwars.pl/api/users/{}/stats"
 WDGWARS_LEADERBOARD_URL = "https://wdgwars.pl/api/leaderboard"
 
 intents = discord.Intents.default()
-intents.message_content = True
+# HellzGate WDGW (2026-12-13) only needs slash commands.
+intents.message_content = False
 
 
 def format_join_date(date_string):
@@ -34,7 +35,7 @@ def format_join_date(date_string):
 
     try:
         date = datetime.strptime(date_string, "%Y-%m-%d")
-        return date.strftime("%-d %B %Y")
+        return date.strftime("%d %B %Y").lstrip("0")
 
     except (ValueError, TypeError):
         return date_string
