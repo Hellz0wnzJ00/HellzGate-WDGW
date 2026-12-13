@@ -36,7 +36,15 @@ foreach(['stats','compare','leaderboards','hellzgate','teamtop','help'] as $name
     check(isset($result['embeds'][0]['title']));
     check($result['allowed_mentions']['parse']===[]);
     if($name==='compare')check(count($result['embeds'][0]['fields'])===2);
+    if($name==='stats')check($result['embeds'][0]['image']['url']==='https://wdgwars.pl/card/A.png');
+    else check(!isset($result['embeds'][0]['image']));
 }
+$cardTest=command(['name'=>'stats','options'=>$options],$cfg,[],function($cfg,$paths)use($fake){
+    $result=$fake($cfg,$paths);
+    $result['c0']['handle']='Team Alpha+1';
+    return $result;
+});
+check($cardTest['embeds'][0]['image']['url']==='https://wdgwars.pl/card/Team%20Alpha%2B1.png');
 check(reportFor($s,[],false)===null);
 check(reportFor($s,$s,false)===null);
 check(reportFor($s,$s,true)!==null);

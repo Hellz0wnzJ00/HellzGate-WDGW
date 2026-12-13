@@ -102,6 +102,11 @@ function command($data,$cfg,$snapshot,$fetch='game') {
     $out=embed(count($names)==1?'Player stats':'Head to head','Watch Dogs Go Wars');
     foreach($names as $i=>$name){
         $p=player($results["p$i"],$results["c$i"]);
+        if($cmd==='stats'){
+            // Use the canonical game handle after the public-profile check, never the formatted label.
+            $handle=$results["c$i"]['handle']??$results["p$i"]['username'];
+            $out['embeds'][0]['image']=['url'=>'https://wdgwars.pl/card/'.rawurlencode($handle).'.png'];
+        }
         $lines=[label($p['team']).' · Lv '.$p['level'].' · '.$p['rank'],'Next level  '.$p['progress'].'%'];
         foreach(['total'=>'Total','today'=>'Today','week'=>'Last 7 days','wifi'=>'Wi-Fi','ble'=>'Bluetooth','aircraft'=>'Aircraft','mesh'=>'Mesh','badges'=>'Badges'] as $k=>$title)
             $lines[]=$title.'  **'.number_format($p[$k]).'**';

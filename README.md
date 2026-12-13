@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="avatar.png" width="144" alt="HellzGate WDGW">
+
 # 🔴 HELLZGATE  //  WDGW
 
 **Watch Dogs Go Wars · Discord edition**
@@ -14,7 +16,7 @@ Run a slash command in the designated stats channel. Successful results are visi
 
 Command | What you get
 ---|---
-`/stats` | Player level, rank, progress, captures by type, recent activity and badge count
+`/stats` | Official WDGWars player card, level, rank, progress, captures by type, recent activity and badge count
 `/compare` | Two player cards side by side
 `/leaderboards` | Global top 25 for today, this week, all time, gangs or bounty hunters
 `/hellzgate` | Combined totals for the configured team roster
